@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas, Vidhi 🎄🩷🎀 | For My Pookie Madam Ji</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Floating kawaii stickers drifting in the background -->
+  <div class="kawaii-floaters" aria-hidden="true">
+    <span class="floater f1">🎀</span>
+    <span class="floater f2">🧸</span>
+    <span class="floater f3">🦋</span>
+    <span class="floater f4">🩷</span>
+    <span class="floater f5">⭐</span>
+    <span class="floater f6">🎄</span>
+    <span class="floater f7">🍬</span>
+    <span class="floater f8">✨</span>
+  </div>
+
+  <!-- Fairy Lights -->
+  <div class="fairy-wire"></div>
+  <div class="fairy-lights" aria-hidden="true">
+    <div class="bulb gold"></div>
+    <div class="bulb rose"></div>
+    <div class="bulb mint"></div>
+    <div class="bulb sky"></div>
+    <div class="bulb gold"></div>
+    <div class="bulb rose"></div>
+    <div class="bulb mint"></div>
+    <div class="bulb sky"></div>
+    <div class="bulb gold"></div>
+    <div class="bulb rose"></div>
+    <div class="bulb mint"></div>
+  </div>
+
+  <!-- Progress Dots -->
+  <div class="step-dots" id="stepDots" aria-label="Progress">
+    <span class="step-dot active"></span>
+    <span class="step-dot"></span>
+    <span class="step-dot"></span>
+    <span class="step-dot"></span>
+    <span class="step-dot"></span>
+  </div>
+
+  <!-- Music Toggle -->
+  <div class="top-bar">
+    <button type="button" class="sound-btn" id="soundToggle" aria-label="Toggle Christmas music">
+      <span class="sound-note">🎵</span>
+      <span class="sound-dot"></span>
+      <span id="soundLabel">🎀 Music: On</span>
+    </button>
+    <audio id="backgroundMusic" src="song.mp3" autoplay loop preload="auto"></audio>
+  </div>
+
+  <main>
+    <!-- STAGE 1: Gift Intro -->
+    <section class="stage active" id="stage1">
+      <div class="recipient-pill">🎀 for my pookie Vidhi Tagde 🩷</div>
+      <h1 class="script-title gift-stage-title" id="stage1Title">For my Madam ji 🩷</h1>
+      <button type="button" class="gift-wrapper" id="openGiftBtn" aria-label="Tap to open your Christmas gift">
+        <div class="gift-glow"></div>
+        <div class="tap-bubble">tap tap, pookie! 🎁🩷</div>
+        <svg class="gift-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Gift Box Base -->
+          <rect x="20" y="50" width="80" height="56" rx="12" fill="#FFF1F2" stroke="#E11D48" stroke-width="6"/>
+          <!-- Gift Lid -->
+          <rect x="14" y="34" width="92" height="22" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="6"/>
+          <!-- Vertical Ribbon -->
+          <rect x="52" y="34" width="16" height="72" fill="#E11D48"/>
+          <!-- Bow Loops -->
+          <path d="M60 34C60 18 36 10 34 24C32 34 50 34 60 34Z" fill="#FB7185" stroke="#E11D48" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M60 34C60 18 84 10 86 24C88 34 70 34 60 34Z" fill="#FB7185" stroke="#E11D48" stroke-width="5" stroke-linejoin="round"/>
+          <!-- Center Knot -->
+          <circle cx="60" cy="34" r="6" fill="#F59E0B" stroke="#E11D48" stroke-width="3"/>
+          <!-- Sparkles -->
+          <path d="M18 18L20 23L25 25L20 27L18 32L16 27L11 25L16 23L18 18Z" fill="#F59E0B"/>
+          <path d="M104 66L105.5 70L109.5 71.5L105.5 73L104 77L102.5 73L98.5 71.5L102.5 70L104 66Z" fill="#FB7185"/>
+        </svg>
+      </button>
+      <p class="stage1-hint">a little Christmas surprise + our song, just for you 🎄🎶🩷</p>
+    </section>
+
+    <!-- STAGE 2: Snowman Card -->
+    <section class="stage" id="stage2">
+      <div class="paper-card">
+        <span class="corner-sparkle cs-tl">🎀</span>
+        <span class="corner-sparkle cs-tr">🩷</span>
+        <div class="sticker-wrap">
+          <img
+            src="images/snowman-heart.png"
+            alt="Cute kawaii snowman holding a glowing heart"
+            class="snowman-img"
+          />
+        </div>
+        <h2 class="script-title card-heading">This Christmas, something special for you 🩷</h2>
+        <p class="card-sub">from miles away, wrapped in warmth &amp; straight to your heart, my pookie Madam ji 💌🎀</p>
+        <button type="button" class="btn-primary" id="toFlipCardsBtn">Open it, cutie ✨🩷</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3: 5 Flip Cards -->
+    <section class="stage" id="stage3">
+      <div class="paper-card">
+        <span class="corner-sparkle cs-tl">🎀</span>
+        <span class="corner-sparkle cs-tr">🧸</span>
+        <h2 class="script-title card-heading">Just for you, pookie 🩷</h2>
+        <p class="card-sub" style="margin-bottom: 10px;">I don't need a gift this Christmas, because...</p>
+
+        <div class="flip-grid" id="flipGrid"></div>
+
+        <p class="flip-progress" id="flipProgress">tap all 5 hearts to unlock your letter 🩷✨</p>
+
+        <div class="unlock-wrap">
+          <button type="button" class="btn-primary hidden-soft" id="toLetterBtn">Read your letter, pookie 💌🎀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: Sleigh Cover & Romantic Letter -->
+    <section class="stage" id="stage4">
+      <div class="paper-card">
+        <span class="corner-sparkle cs-tl">🩷</span>
+        <span class="corner-sparkle cs-tr">🎀</span>
+        <h2 class="script-title card-heading" style="margin-bottom: 2px;">Merry Christmas, my pookie Madam ji 🩷</h2>
+        <p class="card-sub" style="margin-bottom: 10px;">Vidhi Tagde 🎄🎀🧸</p>
+
+        <div class="letter-scene" id="letterScene">
+          <div class="letter-flipper">
+            <!-- Cover -->
+            <div class="letter-face letter-cover" id="letterCover" role="button" tabindex="0" aria-label="Tap to read your Christmas letter">
+              <img
+                src="images/santa-sleigh.png"
+                alt="Cute kawaii Santa cat riding a Christmas sleigh"
+                class="sleigh-img"
+              />
+              <div class="ribbon-tag">tap to read, cutie 💌</div>
+              <div class="cover-caption">Click to open Anmol's note for pookie ✨🩷</div>
+            </div>
+
+            <!-- Inside Letter -->
+            <div class="letter-face letter-inside">
+              <div class="letter-scroll" id="letterScroll">
+                <div class="letter-salutation" id="letterSalutation"></div>
+                <div class="letter-body" id="letterBody"></div>
+                <div class="letter-sign" id="letterSign"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage4-actions">
+          <button type="button" class="btn-secondary" id="toggleLetterBtn">Open letter 💌🩷</button>
+          <button type="button" class="btn-primary hidden-soft" id="toFinaleBtn">One last surprise 🦋🎀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: Virtual Hug & Butterflies Finale -->
+    <section class="stage" id="stage5">
+      <div class="paper-card">
+        <span class="corner-sparkle cs-tl">🦋</span>
+        <span class="corner-sparkle cs-tr">🧸</span>
+        <div class="hug-frame">
+          <img
+            src="images/winter-hug.png"
+            alt="Two cute kawaii winter bears hugging warmly under Christmas lights"
+            class="hug-img"
+          />
+        </div>
+        <h2 class="script-title card-heading" style="margin-bottom: 6px;">Until we meet in real life... 🩷</h2>
+        <p class="card-sub" style="margin-bottom: 10px;">sending you the warmest Christmas hug &amp; a sky full of butterflies, my pookie Vidhi 🤍🦋</p>
+
+        <div class="hug-note-box" id="hugNoteBox">Tap below to catch your Christmas hug, cutie 🤗🩷</div>
+
+        <div class="stage4-actions">
+          <button type="button" class="btn-primary" id="hugBtn">Catch a Virtual Hug 🤗🩷</button>
+          <button type="button" class="btn-secondary" id="replayBtn">Replay ↺ 🎀</button>
+        </div>
+
+        <div class="ps-badge" id="psBadge">
+          P.S. Abhi hum in real mile nahi hain, par jis din milenge us din ka wait sabse zyada hai. Merry Christmas, my pookie Madam ji! 🎄🩷🎀
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Made with 🩷 for my pookie Vidhi Tagde · by Anmol Jaisinghani 🎀</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
